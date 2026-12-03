@@ -7,8 +7,8 @@
 <meta name="description" content="منيو مطعم كفتة على كيفك في نجران — ساندويتشات وكريب ووجبات وفرايز وصوصات. اطلب عبر واتساب 0545464742">
 <meta name="theme-color" content="#140f0c">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon-512.png?v=6">
-<link rel="apple-touch-icon" href="assets/icon-512.png?v=6">
+<link rel="icon" href="assets/icon-512.png?v=7">
+<link rel="apple-touch-icon" href="assets/icon-512.png?v=7">
 <style>
 :root{--navy:#1a120c;--navy2:#241812;--navy3:#0d0906;--gold:#f97316;--gold2:#ff8a1e;--orange:#f26722;--red:#e63b12;--cream:#fff7ef;--muted:#e8cdb4;--card:rgba(255,255,255,.08);--line:rgba(249,115,22,.5)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -115,7 +115,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 <body>
 <div class="wrap">
   <header class="hero">
-    <img class="logo" src="assets/logo.png?v=6" alt="شعار كفتة على كيفك">
+    <img class="logo" src="assets/logo.png?v=7" alt="شعار كفتة على كيفك">
     <div class="hero-text">
     <h1>كفتة على كيفك</h1>
     <div class="en">Kafta Ala Kaifak</div>
@@ -280,7 +280,7 @@ const SAUCES_BAGS=["كيجن","فلفل ليمون","كريمة","زبدة وث�
 const SAUCES_TAJIN=["حمر","طحينة","كريمة","طماطم"];
 const DEFAULT_MENU=[
  {id:"sandwiches",name:"الساندويتشات",items:[
-  {n:"ساندويتش الراهبة",d:"",p:15,c:null},{n:"ساندويتش كفتة لحم",d:"",p:14,c:null},{n:"ساندويتش كفتة دجاج",d:"",p:11,c:null}]},
+  {n:"ساندويتش الراهية",d:"",p:15,c:null},{n:"ساندويتش كفتة لحم",d:"",p:14,c:null},{n:"ساندويتش كفتة دجاج",d:"",p:11,c:null}]},
  {id:"crepe",name:"ساندويتشات الكريب",items:[
   {n:"ساندويتش كريب كفتة لحم",d:"",p:17,c:null},{n:"ساندويتش كريب كفتة دجاج",d:"",p:15,c:null},{n:"ساندويتش كريب المقرمش",d:"",p:15,c:null},{n:"ساندويتش كريب جمبري",d:"",p:19,c:null},{n:"ساندويتش كريب مشكل دجاج",d:"",p:17,c:null}]},
  {id:"fries",name:"الفرايز",items:[
@@ -290,13 +290,14 @@ const DEFAULT_MENU=[
  {id:"sauces",name:"الصوصات",items:[
   {n:"صوص ثوم حار",d:"",p:1,c:null},{n:"صوص ثوم بارد",d:"",p:1,c:null},{n:"صوص حار",d:"",p:1,c:null},{n:"صوص كوكتيل",d:"",p:1,c:null}]}
 ];
-const MENU_KEY="kafta_menu_v3";
+const MENU_KEY="kafta_menu_v4";
 function validMenu(m){return Array.isArray(m)&&m.length&&m.every(s=>s&&s.id&&s.name&&Array.isArray(s.items)&&s.items.every(it=>it&&typeof it.n==="string"))}
+function fixMenuNames(m){m.forEach(s=>s.items.forEach(it=>{if(it.n==="ساندويتش الراهبة")it.n="ساندويتش الراهية"}));return m}
 const MENU_ORDER=["sandwiches","crepe","fries","meals","sauces"];
 function loadMenu(){
   try{
     const saved=JSON.parse(localStorage.getItem(MENU_KEY)||"null");
-    if(validMenu(saved)){saved.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});return saved}
+    if(validMenu(saved)){fixMenuNames(saved);saved.sort((a,b)=>{const ia=MENU_ORDER.indexOf(a.id),ib=MENU_ORDER.indexOf(b.id);return (ia<0?99:ia)-(ib<0?99:ib)});return saved}
   }catch(e){}
   return JSON.parse(JSON.stringify(DEFAULT_MENU));
 }
@@ -345,6 +346,7 @@ async function loadOnline(){
     if(!snap.exists)return;
     const data=JSON.parse(snap.data().json||"null");
     if(!validMenu(data))return;
+    fixMenuNames(data);
     const off=JSON.parse(snap.data().offersJson||"null");if(validOffers(off))OFFERS=off;
     const imgs=await db.collection("kaftaImages").get();
     const map={};imgs.forEach(d=>{const v=d.data();if(v&&v.name&&v.img){if(v.name.startsWith("__offer__:")){OFFER_IMAGES[v.name]=v.img;knownOfferImgNames.add(v.name)}else{map[v.name]=v.img;knownImgNames.add(v.name)}}});
