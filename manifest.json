@@ -3,8 +3,8 @@
   "short_name": "كفتة",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#241b17",
-  "theme_color": "#241b17",
+  "background_color": "#fff7ef",
+  "theme_color": "#e63b12",
   "icons": [
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
