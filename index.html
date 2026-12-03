@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>كفتة على كيفك | المنيو والطلب المباشر</title>
-    <meta name="theme-color" content="#241611">
+    <meta name="theme-color" content="#140f0c">
     <link rel="manifest" href="manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -13,11 +13,11 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: '#33261f',
-                        navyDark: '#241b17',
-                        terracotta: '#b84a55',
-                        brandYellow: '#e9c46a',
-                        brandRed: '#b84a55',
+                        navy: '#221812',
+                        navyDark: '#140f0c',
+                        terracotta: '#f97316',
+                        brandYellow: '#ff8a1e',
+                        brandRed: '#e63b12',
                     },
                     fontFamily: {
                         cairo: ['Cairo', 'sans-serif'],
@@ -29,7 +29,7 @@
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #241b17;
+            background-color: #140f0c;
             color: #ffffff;
             padding-bottom: 110px;
         }
@@ -41,18 +41,18 @@
             scrollbar-width: none;
         }
         .category-btn.active {
-            background-color: #e9c46a;
-            color: #241b17;
+            background-color: #ff8a1e;
+            color: #140f0c;
             font-weight: 800;
             box-shadow: 0 4px 12px rgba(232, 193, 90, 0.3);
         }
         .menu-card {
-            background: linear-gradient(145deg, #33261f, #2a1f1a);
+            background: linear-gradient(145deg, #221812, #1a120d);
             border: 1px solid rgba(255, 255, 255, 0.08);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .menu-card:hover {
-            border-color: #b84a55;
+            border-color: #f97316;
         }
         .offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#0b1f3a}.offer-price{font-weight:900;color:#fff}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
     </style>
@@ -65,15 +65,7 @@
             
             <!-- Logo & Title -->
             <div class="inline-flex flex-col items-center justify-center mb-2">
-                <svg class="w-24 h-20" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M60 6c6 10 14 14 14 24a14 14 0 1 1-28 0c0-6 3-10 6-14 1 4 3 6 6 7-1-6 0-12 2-17z" fill="#e07a5f"/>
-                    <circle cx="60" cy="52" r="26" stroke="#e9c46a" stroke-width="3.5"/>
-                    <line x1="40" y1="66" x2="82" y2="38" stroke="#e9c46a" stroke-width="3" stroke-linecap="round"/>
-                    <ellipse cx="52" cy="58" rx="7" ry="5" transform="rotate(-33 52 58)" fill="#f3e3c3"/>
-                    <ellipse cx="62" cy="52" rx="7" ry="5" transform="rotate(-33 62 52)" fill="#f3e3c3"/>
-                    <ellipse cx="72" cy="46" rx="7" ry="5" transform="rotate(-33 72 46)" fill="#f3e3c3"/>
-                    <text x="60" y="95" text-anchor="middle" fill="#b84a55" font-family="sans-serif" font-weight="bold" font-size="9" letter-spacing="2">KAFTA</text>
-                </svg>
+                <img src="assets/logo.png?v=2" alt="كفتة على كيفك" class="w-28 h-28 rounded-full bg-white object-contain shadow-lg">
                 <div class="mt-1">
                     <span class="text-brandYellow text-lg font-bold block -mb-2">كفتة</span>
                     <h1 class="text-4xl font-black tracking-wide text-white drop-shadow-md">على كيفك</h1>
