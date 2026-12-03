@@ -7,8 +7,8 @@
 <meta name="description" content="منيو مطعم كفتة على كيفك في نجران — ساندويتشات وكريب ووجبات وفرايز وصوصات. اطلب عبر واتساب 0545464742">
 <meta name="theme-color" content="#140f0c">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon-512.png?v=5">
-<link rel="apple-touch-icon" href="assets/icon-512.png?v=5">
+<link rel="icon" href="assets/icon-512.png?v=6">
+<link rel="apple-touch-icon" href="assets/icon-512.png?v=6">
 <style>
 :root{--navy:#1a120c;--navy2:#241812;--navy3:#0d0906;--gold:#f97316;--gold2:#ff8a1e;--orange:#f26722;--red:#e63b12;--cream:#fff7ef;--muted:#e8cdb4;--card:rgba(255,255,255,.08);--line:rgba(249,115,22,.5)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -115,7 +115,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 <body>
 <div class="wrap">
   <header class="hero">
-    <img class="logo" src="assets/logo.png?v=5" alt="شعار كفتة على كيفك">
+    <img class="logo" src="assets/logo.png?v=6" alt="شعار كفتة على كيفك">
     <div class="hero-text">
     <h1>كفتة على كيفك</h1>
     <div class="en">Kafta Ala Kaifak</div>
@@ -290,7 +290,7 @@ const DEFAULT_MENU=[
  {id:"sauces",name:"الصوصات",items:[
   {n:"صوص ثوم حار",d:"",p:1,c:null},{n:"صوص ثوم بارد",d:"",p:1,c:null},{n:"صوص حار",d:"",p:1,c:null},{n:"صوص كوكتيل",d:"",p:1,c:null}]}
 ];
-const MENU_KEY="kafta_menu_v2";
+const MENU_KEY="kafta_menu_v3";
 function validMenu(m){return Array.isArray(m)&&m.length&&m.every(s=>s&&s.id&&s.name&&Array.isArray(s.items)&&s.items.every(it=>it&&typeof it.n==="string"))}
 const MENU_ORDER=["sandwiches","crepe","fries","meals","sauces"];
 function loadMenu(){
@@ -301,7 +301,7 @@ function loadMenu(){
   return JSON.parse(JSON.stringify(DEFAULT_MENU));
 }
 let MENU=loadMenu();
-const OFFERS_KEY="kafta_offers_v2",OFFER_IMAGES_KEY="kafta_offer_images_v1";
+const OFFERS_KEY="kafta_offers_v3",OFFER_IMAGES_KEY="kafta_offer_images_v2";
 const DEFAULT_OFFERS=[];
 function validOffers(a){return Array.isArray(a)&&a.every(o=>o&&o.id&&o.title)}
 function loadOffers(){try{const s=JSON.parse(localStorage.getItem(OFFERS_KEY)||"null");if(validOffers(s))return s}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_OFFERS))}
@@ -341,7 +341,7 @@ async function publishOnline(silent){
 async function loadOnline(){
   if(!db)return;
   try{
-    const snap=await db.collection("menus").doc("amu-shrimbo").get();
+    const snap=await db.collection("menus").doc(MENU_ID).get();
     if(!snap.exists)return;
     const data=JSON.parse(snap.data().json||"null");
     if(!validMenu(data))return;
@@ -363,16 +363,16 @@ function updateAdminAuthUI(){
 let ALL={};
 function rebuildAll(){ALL={};MENU.forEach(s=>s.items.forEach(it=>ALL[it.n]=it));OFFERS.forEach(o=>{if(o.price!=null&&o.price!=="")ALL[o.title]={n:o.title,d:o.desc||"",p:Number(o.price),offer:true}})}
 rebuildAll();
-let cart={}; try{cart=JSON.parse(localStorage.getItem("amu_cart")||"{}")}catch(e){}
+let cart={}; try{cart=JSON.parse(localStorage.getItem("kafta_cart")||"{}")}catch(e){}
 function pruneCart(){Object.keys(cart).forEach(k=>{if(!ALL[k.split("|")[0]])delete cart[k]})}
 pruneCart();
-window.amuGetMenu=()=>MENU;
+window.kaftaGetMenu=()=>MENU;
 window.kaftaSetMenu=(m)=>{if(!validMenu(m))return false;MENU=m;localStorage.setItem(MENU_KEY,JSON.stringify(MENU));rebuildAll();pruneCart();saveCart();renderCats();renderMenu();if(document.getElementById("adminPanel").style.display==="block")renderAdmin();return true};
 const $=id=>document.getElementById(id);
 const money=v=>v+" ريال";
 function keyOf(n,sauce){return sauce?n+"|"+sauce:n}
 function qtyOf(n){let q=0;Object.keys(cart).forEach(k=>{if(k===n||k.startsWith(n+"|"))q+=cart[k]});return q}
-function saveCart(){localStorage.setItem("amu_cart",JSON.stringify(cart))}
+function saveCart(){localStorage.setItem("kafta_cart",JSON.stringify(cart))}
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
 
 function renderOffers(){const sec=$("offersSec"),grid=$("offersGrid");if(!sec||!grid)return;const list=OFFERS.filter(o=>o&&o.title);if(!list.length){sec.style.display="none";grid.innerHTML="";return}sec.style.display="block";grid.innerHTML=list.map(o=>{const img=offerImg(o);const price=(o.price===""||o.price==null)?"":`<div class="offer-price">${Number(o.price)} ريال</div>`;const btn=(o.price===""||o.price==null)?"":`<div class="offer-actions"><button class="addbtn" data-offer-add="${escOffer(o.id)}">+ أضف العرض</button></div>`;return `<article class="offer-card">${img?`<img class="offer-img" src="${escOffer(img)}" alt="${escOffer(o.title)}" loading="lazy" onerror="this.remove()">`:""}<div><h3>${escOffer(o.title)}</h3>${o.desc?`<p>${escOffer(o.desc)}</p>`:""}${price}${btn}</div></article>`}).join("");document.querySelectorAll("[data-offer-add]").forEach(b=>b.onclick=()=>addOffer(b.dataset.offerAdd))}
@@ -556,7 +556,7 @@ $("adminSave").onclick=()=>{
 $("adminReset").onclick=()=>{if(!confirm("استرجاع المنيو الأصلي وحذف التعديلات؟"))return;localStorage.removeItem(MENU_KEY);MENU=loadMenu();clearAdminForm();saveMenu();toast("تم استرجاع المنيو الأصلي")};
 $("adminExport").onclick=()=>{
   const blob=new Blob([JSON.stringify(MENU,null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="amu-shrimbo-menu.json";a.click();URL.revokeObjectURL(a.href);
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kafta-menu.json";a.click();URL.revokeObjectURL(a.href);
 };
 $("adminImport").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;
