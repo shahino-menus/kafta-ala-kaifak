@@ -7,8 +7,8 @@
 <meta name="description" content="منيو مطعم كفتة على كيفك في نجران — ساندويتشات وكريب ووجبات وفرايز وصوصات. اطلب عبر واتساب 0545464742">
 <meta name="theme-color" content="#140f0c">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon-512.png?v=4">
-<link rel="apple-touch-icon" href="assets/icon-512.png?v=4">
+<link rel="icon" href="assets/icon-512.png?v=5">
+<link rel="apple-touch-icon" href="assets/icon-512.png?v=5">
 <style>
 :root{--navy:#1a120c;--navy2:#241812;--navy3:#0d0906;--gold:#f97316;--gold2:#ff8a1e;--orange:#f26722;--red:#e63b12;--cream:#fff7ef;--muted:#e8cdb4;--card:rgba(255,255,255,.08);--line:rgba(249,115,22,.5)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -115,7 +115,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
 <body>
 <div class="wrap">
   <header class="hero">
-    <img class="logo" src="assets/logo.png?v=4" alt="شعار كفتة على كيفك">
+    <img class="logo" src="assets/logo.png?v=5" alt="شعار كفتة على كيفك">
     <div class="hero-text">
     <h1>كفتة على كيفك</h1>
     <div class="en">Kafta Ala Kaifak</div>
@@ -124,6 +124,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
       <span class="chip">📍 نجران — شارع الملك سعود، بجوار دومنيز بيتزا</span>
       <span class="chip">🛵 توصيل داخل نجران</span>
       <span class="chip">📞 <span dir="ltr">0545 464 742</span></span>
+      <span class="chip">💳 طلبك فوق 50 ريال؟ قسّطها مع تابي وتمارا ومدفوع</span>
     </div>
     <div class="cta">
       <a class="btn btn-gold" href="https://wa.me/966545464742?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%83%D9%81%D8%AA%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%83%D9%8A%D9%81%D9%83" target="_blank" rel="noopener">اطلب واتساب</a>
@@ -148,7 +149,7 @@ footer .phone{font-size:20px;color:var(--gold2);font-weight:800;direction:ltr;di
     <div>كفتة على كيفك — طعم الكفتة على كيفك</div>
     <div>نجران، شارع الملك سعود، بجوار دومنيز بيتزا</div>
     <a class="phone" href="tel:+966545464742">0545 464 742</a>
-    <div>الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
+    <div>الأسعار بالريال السعودي — رسوم التوصيل تُحسب حسب الموقع عند تأكيد الطلب</div>
     <div class="version">منيو سريع — كفتة على كيفك</div>
     <button class="adminlink" id="openAdmin">لوحة التحكم</button>
     <svg class="wave" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 12 4 25 12 T 50 12 T 75 12 T 100 12" fill="none" stroke="#f97316" stroke-width="1.6"/><path d="M0 17 Q 12 9 25 17 T 50 17 T 75 17 T 100 17" fill="none" stroke="#f97316" stroke-width="1" opacity=".6"/></svg>
@@ -392,7 +393,7 @@ function cardHTML(it){
   if(q){action=`<div class="qty"><button data-dec="${it.n}">−</button><b>${q}</b><button data-add="${it.n}">+</button></div>`}
   else if(it.sauce){action=`<button class="addbtn" data-add="${it.n}">خيارات</button>`}
   else{action=`<button class="addbtn" data-add="${it.n}">+ إضافة</button>`}
-  const imgBox=`<div class="card-imgwrap"><span>🦐</span>${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+  const imgBox=`<div class="card-imgwrap"><span>🔥</span>${it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy" onerror="this.remove()">`:""}</div>`;
   return `<article class="card" data-name="${it.n}">${imgBox}<div class="card-text"><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:""}<div class="meta">${cal}${hot}</div></div><div class="card-actions">${price}${action}${it.sauce?`<div class="sauce-note">اختر الصوص</div>`:""}</div></article>`;
 }
 function renderMenu(){
